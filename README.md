@@ -1,39 +1,52 @@
 # After Hours Studio
 
-Sairaghavendra Sripathi’s developer profile sits on a desk overlooking a city. Switch between Morning and Midnight to change the room lighting, or explore Cadence and Astraeus on the monitor.
+**[Open the live studio ↗](https://rustedironn.github.io/after-hours-studio/)** · [View the source](index.html) · [Portfolio](https://sairaghavendra.vercel.app/)
 
-## Open and use
+My developer profile sits on a desk overlooking the city. Switch from **Morning** to **Midnight** to watch the skyline light up, then use the monitor to explore two projects.
 
-Open `index.html` directly in a modern browser. No server, installation or network connection is needed for the studio. External links need a connection and **Get in touch** uses the device’s email handler.
+- **Cadence** shows how elevator service teams track visits, overdue work and reports awaiting review. The preview uses demo data. The application requires sign-in.
+- **Astraeus** is an interactive 3D star atlas. The preview shows where the Sun sits among the spiral arms of the Milky Way.
 
-- The upper-right button shows the current lighting. The initial choice follows the operating system until you choose a theme. Reloads remember your choice when storage permits.
-- Use **Copy email** or select the address manually if copying is blocked.
-- Use the monitor arrows, keyboard left/right arrows or a horizontal swipe on the image. Select the screenshot or **Expand** for details. The magnifier alternates between fit and enlarged views. Scroll or pan the enlarged image.
-- Close with the X, Escape or a click outside the desktop viewer. The selected project stays on the monitor.
+## Explore the desk
 
-## Inside the file
-
-Inline SVG draws the room and desk. Responsive HTML keeps text and controls independent of the illustration. CSS custom properties coordinate lighting and respect reduced motion. Vanilla JavaScript shares one project selection between the monitor and a native modal dialog.
-
-The embedded WebP captures show Cadence’s maintenance schedule with synthetic data and Astraeus’s Milky Way view. Project links and technologies were checked against portfolio entries and local project manifests. Cadence requires sign-in. Instrument Serif and Manrope are embedded as Latin WOFF2 fonts with their SIL Open Font License notices in the HTML.
-
-## Local verification
-
-Chrome 159.0.8154.109 on Windows, automated with Playwright on 19 December 2026. Both Morning and Midnight passed the offline file checks below. Viewports and touch were emulated.
-
-| CSS viewport sizes | Result |
+| Action | Controls |
 | --- | --- |
-| 1920×1080, 1440×900, 1366×768 | Pass |
-| 2560×1440, 3440×1440 | Pass |
-| 768×1024, 1024×768 | Pass |
-| 390×844, 360×800, 320×568, 844×390 | Pass |
+| Change the lighting | Use the upper-right switch. The studio follows your system theme until you choose one and remembers your choice when storage is available. |
+| Browse projects | Use the monitor arrows, press <kbd>←</kbd> or <kbd>→</kbd>, or swipe across the screenshot. |
+| Inspect a screenshot | Select the image or **Expand**. Use the magnifier to zoom, then pan or scroll. |
+| Return to the desk | Press <kbd>Esc</kbd>, use the close button or click outside the desktop viewer. The monitor keeps your selection. |
+| Contact me | **Get in touch** opens your email app. **Copy email** offers a selectable address if the browser blocks copying. |
 
-The matrix checked horizontal fit, card and monitor separation, two-line name, fonts, image decoding, control sizes, project selection, dialog opening, enlargement, Escape and focus restoration. No console errors were observed. Desktop and phone screenshots were also reviewed visually in both themes.
+## Run offline
 
-Additional checks passed for system preference, saved choice, blocked storage, reduced motion, keyboard order and focus containment, scroll restoration, backdrop dismissal, touch swipes, vertical scrolling and emulated 2× page scale. Sampled foreground/background text colours exceeded 4.5:1. A local HTTP server served the file at `/after-hours-studio/` for a subpath smoke test, including clipboard readback. Simulated clipboard denial exercised the legacy copy path and forced failure exposed selectable text.
+Download [index.html](https://raw.githubusercontent.com/RustedIronn/after-hours-studio/main/index.html) and open the saved file in a browser. The studio runs offline without a build step, package installation or local server. External links require a connection.
 
-Physical devices, other browsers, screen reader speech and live GitHub Pages were not tested. Link destinations were inspected without sending email or signing in to external services.
+## How it works
 
-## GitHub Pages
+The room is drawn in inline SVG. The profile and monitor use semantic HTML so the two can stack on narrow screens while the text and controls stay full size. CSS custom properties coordinate the light across the room and respect reduced-motion preferences.
 
-After publication approval, push the reviewed main branch to [the repository](https://github.com/RustedIronn/after-hours-studio). In Settings → Pages choose **Deploy from a branch**, select **main** and **/ (root)**, then save. After the deployment finishes, open the URL reported by GitHub and recheck both themes, embedded assets, mobile layout, viewer and contact controls.
+Vanilla JavaScript keeps the monitor and the native dialog on the same project. Closing the viewer restores keyboard focus and the page’s scroll position. Both WebP screenshots and the Instrument Serif and Manrope fonts are embedded in the HTML, along with the fonts’ SIL Open Font License notices.
+
+GitHub Pages serves the root of `main`. The published page uses the same HTML file as the offline version.
+
+## Verification
+
+Both themes passed at all 11 viewport sizes locally and on GitHub Pages. Testing used Chrome on Windows with emulated viewports and touch input on 19 December 2026.
+
+<details>
+<summary>Viewport sizes, interaction checks and limitations</summary>
+
+| Layout | Viewports in CSS pixels |
+| --- | --- |
+| Desktop and laptop | 1920×1080, 1440×900, 1366×768 |
+| Large and ultrawide | 2560×1440, 3440×1440 |
+| Tablet | 768×1024, 1024×768 |
+| Phone | 390×844, 360×800, 320×568, 844×390 |
+
+Playwright checks covered layout fit, card and monitor separation, font and image loading, control sizes, project navigation, enlargement and keyboard focus restoration. Desktop and mobile screenshots were also reviewed in both themes.
+
+Additional checks covered blocked storage, theme persistence, reduced motion, keyboard focus containment, backdrop dismissal, scroll restoration, touch swipes, vertical scrolling, 2× page scale and clipboard fallbacks. Sampled text contrast exceeded 4.5:1. No console errors were observed.
+
+Physical devices, other browsers and screen reader speech remain untested.
+
+</details>
